@@ -11,6 +11,7 @@
   <p>Zhejiang University · Universal Identification Technology (Hangzhou) Co., Ltd.</p>
   <p><strong>OmniAI Group of ZJU ACES Lab</strong><br><sub>* Equal contribution</sub></p>
   <p>
+    <img src="https://img.shields.io/badge/AAAI-2027-1F4E9D?style=for-the-badge" alt="AAAI 2027">
     <a href="https://arxiv.org/abs/2610.23121"><img src="https://img.shields.io/badge/arXiv-2610.23121-B31B1B?style=for-the-badge&amp;logo=arxiv&amp;logoColor=white" alt="Paper on arXiv"></a>
     <a href="https://zju-omniai.github.io/Scene-Designer/"><img src="https://img.shields.io/badge/-Project_Page-0F5354?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Project page"></a>
     <a href="https://huggingface.co/XuanyuLiu/Scene-Builder-Qwen3-VL-8B-Instruct"><img src="https://img.shields.io/badge/HF-Model-FFD21E?style=for-the-badge&amp;logo=huggingface&amp;labelColor=3A3B45" alt="Scene-Builder model"></a>
@@ -19,6 +20,10 @@
   </p>
   <p><a href="requirements.txt"><img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&amp;logoColor=white" alt="Python 3.11"></a></p>
 </div>
+
+## 🔥 News
+
+- **2026.11** — Scene-Designer is accepted to **AAAI 2027**.
 
 ## 🎬 Introduction Video
 
@@ -165,10 +170,11 @@ SceneSmith remains an external dependency; its license notice is retained in [in
 ## 📝 Citation
 
 ```bibtex
-@misc{liu2026scenedesignerlearningdesignintelligence,
+@inproceedings{liu2026scenedesignerlearningdesignintelligence,
       title={Scene-Designer: Learning Design Intelligence for Agentic 3D Scene Generation},
       author={Xuanyu Liu and Hongyan Feng and Miao Pan and Sunlai Chen and Lizhou Liang and Bing Sun and Wenqi Zhang and Xuhong Zhang},
-      year={2026},
+      booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+      year={2027},
       eprint={2610.23121},
       archivePrefix={arXiv},
       primaryClass={cs.CV},
