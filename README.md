@@ -170,11 +170,10 @@ SceneSmith remains an external dependency; its license notice is retained in [in
 ## 📝 Citation
 
 ```bibtex
-@inproceedings{liu2026scenedesignerlearningdesignintelligence,
+@misc{liu2026scenedesignerlearningdesignintelligence,
       title={Scene-Designer: Learning Design Intelligence for Agentic 3D Scene Generation},
       author={Xuanyu Liu and Hongyan Feng and Miao Pan and Sunlai Chen and Lizhou Liang and Bing Sun and Wenqi Zhang and Xuhong Zhang},
-      booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-      year={2027},
+      year={2026},
       eprint={2610.23121},
       archivePrefix={arXiv},
       primaryClass={cs.CV},
