@@ -22,31 +22,41 @@
   const inertStates=blocked.map(el=>el.inert);blocked.forEach(el=>el.inert=true);
   const canvas=overlay.querySelector('canvas');
   const skip=overlay.querySelector('button');skip.focus({preventScroll:true});
-  let engine=null,frame=0,done=false,startTime=0,phase=-1,last=0;
+  let engine=null,frame=0,done=false,phase=-1,last=0,elapsed=0,drawFrame=null,timeout=0;
   const bar=overlay.querySelector('.intro-timeline i'),number=overlay.querySelector('.cinema-phase-number'),label=overlay.querySelector('.cinema-phase-label');
   function size(){engine?.resize(innerWidth,innerHeight);}
   function finish(){
    if(done)return;done=true;cancelAnimationFrame(frame);clearTimeout(timeout);removeEventListener('resize',size);document.removeEventListener('keydown',keys);document.removeEventListener('visibilitychange',visibility);
    canvas.removeEventListener('webglcontextlost',contextLost);engine?.dispose();blocked.forEach((el,i)=>el.inert=inertStates[i]);overlay.remove();document.body.classList.remove('intro-active');finishCurrent=null;
-   try{sessionStorage.setItem('scene-intro-cinema-v4','1');}catch{}
    if(previous instanceof HTMLElement&&previous!==document.body)previous.focus({preventScroll:true});else document.querySelector('.wordmark')?.focus({preventScroll:true});
   }
   function keys(event){if(event.key==='Escape'){event.preventDefault();finish();}if(event.key==='Tab'){event.preventDefault();skip.focus();}}
-  function visibility(){if(document.hidden)finish();}
+  function visibility(){
+   cancelAnimationFrame(frame);last=0;
+   if(!document.hidden&&drawFrame&&!done)frame=requestAnimationFrame(drawFrame);
+  }
   function contextLost(event){event.preventDefault();finish();}
-  const timeout=setTimeout(finish,20000);finishCurrent=finish;
+  // A tab opened in the background must not consume or cancel the opening.
+  function loadingWatchdog(){
+   if(document.hidden){timeout=setTimeout(loadingWatchdog,1000);return;}
+   finish();
+  }
+  timeout=setTimeout(loadingWatchdog,30000);finishCurrent=finish;
   canvas.addEventListener('webglcontextlost',contextLost);
   skip.addEventListener('click',finish);document.addEventListener('keydown',keys);document.addEventListener('visibilitychange',visibility);addEventListener('resize',size);
   try{
    sceneModule??=import('./intro-scene.js');const {createIntroScene}=await sceneModule;if(done)return;
    engine=createIntroScene(overlay.querySelector('canvas'));size();engine.render(0);if(done){engine.dispose();return;}
-   overlay.classList.add('cinema-ready');startTime=performance.now();
+   overlay.classList.add('cinema-ready');clearTimeout(timeout);
    function draw(now){
-    if(done)return;
-    const t=(now-startTime)/1000;if(t>=4.6){finish();return;}
+    if(done||document.hidden)return;
+    // Count visible playback, not time spent loading, compiling, or in another tab.
+    if(!last)last=now;
+    const delta=now-last;
+    const t=elapsed;if(t>=4.6){finish();return;}
     // Avoid unbounded rendering on high-refresh monitors.
-    if(now-last>=1000/60-1){
-     last=now;const playhead=sceneTime(t);engine.render(playhead*1.9);
+    if(delta>=1000/60-1){
+     elapsed+=Math.min(delta,80)/1000;last=now;const playhead=sceneTime(t);engine.render(playhead*1.9);
      const current=t<1.35?0:t<2.05?1:2;
      if(current!==phase){phase=current;number.textContent=['01','02','03'][phase];label.textContent=['COMPOSE','DECONSTRUCT','DISCOVER'][phase];overlay.dataset.phase=String(phase);}
      bar.style.transform=`scaleX(${clamp(t/4.6)})`;
@@ -59,11 +69,11 @@
     }
     frame=requestAnimationFrame(draw);
    }
-   frame=requestAnimationFrame(draw);
+   drawFrame=draw;if(!document.hidden)frame=requestAnimationFrame(draw);
   }catch(error){console.warn('Opening unavailable; showing the project page.',error);finish();}
  }
  replay.addEventListener('click',start);replay.hidden=reduced.matches;
  reduced.addEventListener('change',()=>{replay.hidden=reduced.matches;if(reduced.matches)finishCurrent?.();});
- let seen=false;try{seen=sessionStorage.getItem('scene-intro-cinema-v4')==='1';}catch{}
- if(!seen&&!location.hash&&!reduced.matches)start();
+ // Every fresh homepage entry plays; explicit section/video links keep their destination.
+ if(!location.hash&&!reduced.matches)start();
 })();
