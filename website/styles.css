@@ -309,3 +309,8 @@ body.intro-active{overflow:hidden}.intro-active .hero-enter{animation-play-state
 @media(min-width:801px) and (max-width:1350px){.header-inner{flex-wrap:wrap;justify-content:center;gap:12px}.header-branding{width:100%;justify-content:space-between}.site-header nav{justify-content:center}}
 @media(max-width:800px){.header-branding{grid-template-columns:1fr auto;gap:12px;justify-content:normal}.header-branding .wordmark{width:auto;justify-content:flex-start}.institution-marks{padding-left:12px;gap:10px}.conference-badge{grid-column:1 / -1;justify-self:center}.institution-marks img{width:36px;height:36px}.institution-marks .institution-omniai{width:39px;height:39px}}
 @media(max-width:400px){.header-branding{gap:8px}.header-branding .wordmark{gap:6px;font-size:15px}.header-branding .wordmark-room{width:44px;height:44px}.institution-marks{gap:8px;padding-left:9px}.institution-marks img{width:30px;height:30px}.institution-marks .institution-omniai{width:33px;height:33px}}
+
+/* Background only: content, floating assets and all controls stay above the field. */
+.has-dot-field{position:relative;isolation:isolate}
+.interactive-dot-field{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;contain:strict}
+@media(hover:none),(pointer:coarse){.interactive-dot-field{opacity:.65}}
